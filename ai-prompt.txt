@@ -1,0 +1,659 @@
+# SmartSyndic - Design Brief for Stitch AI
+
+## ============================================
+## PROMPT PRINCIPAL
+## ============================================
+
+Design a premium, ultra-modern property management web application called "SmartSyndic" for Moroccan condominiums. Think Apple meets Notion meets Stripe Dashboard — the most beautiful condo management app ever created.
+
+---
+
+## CONTEXTE
+
+A web application for managing Moroccan condominiums (copropriétés). Three user roles:
+- **Administrateur (Syndic)**: Full access, manages fees, expenses, announcements, complaints, dashboards
+- **Propriétaire (Owner)**: Views their apartments, payment history, submits complaints, reads announcements
+- **Trésorier (Treasurer)**: Financial-only access — records expenses/income, generates reports, exports data
+
+**Context:** Replaces traditional Excel/Paper management. Needs to feel trustworthy (money involved), efficient, and modern. Target: Moroccan market. Language: French. Platforms: Desktop & Mobile.
+
+---
+
+## STYLE VISUEL
+
+### Direction Artistique
+- **Ultra-modern SaaS aesthetic** — premium feel like Stripe, Linear, Vercel, Notion
+- **Minimal & Clean** — generous whitespace, nothing cluttered
+- **Glassmorphism subtle accents** — frosted glass effects on cards/overlays
+- **Micro-interactions** — smooth hover states, transitions, subtle animations
+- **Card-based layouts** — rounded corners (12-16px radius), soft shadows
+- **Professional but warm** — trustworthy for financial data, not cold/corporate
+
+### Palette de Couleurs
+
+```
+Primary:        #1E3A5F (Deep Navy Blue) — trust, professionalism
+Secondary:      #64748B (Slate Gray) — supporting text/elements
+Accent:         #00D4AA (Vibrant Teal) — CTAs, success, highlights
+Accent Alt:     #F59E0B (Amber/Gold) — warnings, pending states, alerts
+Background:     #F8FAFC (Light Gray) — main background
+Surface:        #FFFFFF (White) — cards, panels
+Dark Mode BG:   #0F172A (Deep Slate)
+Dark Mode Card: #1E293B (Slate 800)
+
+Semantic Colors:
+- Success:      #10B981 (Emerald)
+- Error:        #EF4444 (Rose Red)
+- Warning:      #F59E0B (Amber)
+- Info:         #3B82F6 (Blue)
+
+Status Colors:
+- Payé (Paid):          #10B981 with subtle green background
+- Non payé (Unpaid):    #EF4444 with subtle red background
+- En cours:             #F59E0B with subtle amber background
+- Résolu:               #6366F1 (Indigo)
+```
+
+### Typographie
+
+```
+Font Family:    "Plus Jakarta Sans" or "Inter" (Google Fonts)
+                Fallback: system-ui, -apple-system, sans-serif
+
+Hierarchy:
+- Display:      32-40px, Bold (700), Letter-spacing: -0.02em
+- H1:           28-32px, Bold (700)
+- H2:           24px, SemiBold (600)
+- H3:           20px, SemiBold (600)
+- H4:           16px, SemiBold (600)
+- Body Large:   16px, Regular (400)
+- Body:         14px, Regular (400)
+- Caption:      12px, Medium (500)
+- Small:        11px, Medium (500)
+
+Line Heights:
+- Headings:     1.2
+- Body:         1.5
+- Small text:   1.4
+```
+
+### Espacement & Grille
+
+```
+Base unit:      4px
+Spacing scale:  4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96px
+
+Grid:
+- Desktop:      12 columns, 24px gutter, max-width 1440px
+- Tablet:       8 columns, 20px gutter
+- Mobile:       4 columns, 16px gutter
+
+Container:
+- Padding:      24px (desktop), 16px (mobile)
+- Card padding: 20-24px
+```
+
+### Ombres & Effets
+
+```
+Shadow XS:      0 1px 2px rgba(0,0,0,0.05)
+Shadow SM:      0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06)
+Shadow MD:      0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06)
+Shadow LG:      0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)
+Shadow XL:      0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04)
+Shadow Card:    0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05)
+
+Glass Effect:
+- Background:   rgba(255,255,255,0.8) with backdrop-blur(12px)
+- Border:       1px solid rgba(255,255,255,0.3)
+```
+
+### Icônes & Illustrations
+
+```
+Icon Library:   Lucide Icons or Heroicons (outline style)
+Stroke Width:   1.5px (consistent)
+Size Standard:  20px (inline), 24px (buttons), 32px (feature icons)
+Illustration:   Minimal line art, single accent color, rounded style
+```
+
+---
+
+## ÉCRANS PRIORITAIRES
+
+### 1. PAGE DE CONNEXION (Login)
+
+**Layout:**
+- Centered card (max-width 420px)
+- Subtle animated gradient or mesh background
+- Company logo centered above form
+- Clean input fields with floating labels
+- "Se souvenir de moi" checkbox
+- "Mot de passe oublié?" link
+- Primary CTA button full-width
+- Role indicator badge after successful login
+
+**States:**
+- Default: Clean, inviting
+- Loading: Button shows spinner, inputs disabled
+- Error: Red border, shake animation, error message below
+- Success: Green checkmark, redirect animation
+
+---
+
+### 2. TABLEAU DE BORD ADMINISTRATEUR (Admin Dashboard)
+
+**Layout:**
+- **Sidebar Gauche** (240px, collapsible to 72px):
+  - Logo at top
+  - Navigation items with icons + labels
+  - Active state: teal accent bar + teal text + subtle background
+  - User profile card at bottom (avatar, name, role badge)
+  
+- **Header** (64px height):
+  - Breadcrumb navigation
+  - Search bar (global search)
+  - Notification bell with badge count
+  - Quick action button (floating action style)
+  - Profile dropdown
+
+- **Main Content Area:**
+  - Welcome banner with date/time
+  - **KPI Cards Row** (4 cards):
+    - Taux de recouvrement (progress ring + percentage)
+    - Montant impayé (amount + trend arrow)
+    - Réclamations en attente (count + color badge)
+    - Charges du mois (amount + status)
+  - **Charts Section** (2 columns):
+    - Line chart: Évolution mensuelle des paiements (12 months)
+    - Doughnut chart: Répartition des dépenses par catégorie
+  - **Recent Activity Feed**:
+    - Timeline style, avatar + action + timestamp
+    - Filterable by type (payment, expense, complaint, announcement)
+  - **Quick Actions Grid**:
+    - Calculer charges, Enregistrer dépense, Publier annonce, Voir impayés
+
+---
+
+### 3. TABLEAU DE BORD PROPRIÉTAIRE (Owner Dashboard)
+
+**Layout:**
+- **Header** with owner's name and avatar
+- **Appartment Summary Cards**:
+  - Card per owned apartment (number, floor, surface)
+  - Status indicator (à jour / en retard)
+- **Mes Paiements Section**:
+  - Current month status (large, prominent)
+  - Progress bar for the year
+  - "Voir tout l'historique" link
+- **Mes Réclamations**:
+  - Recent complaint with status badge
+  - Quick "Nouvelle réclamation" button
+- **Annonces**:
+  - Latest 3 announcements in card format
+  - Category pill (Urgent = red, Info = blue, etc.)
+
+---
+
+### 4. TABLEAU DE BORD TRÉSORIER (Treasurer Dashboard)
+
+**Layout:**
+- **Period Selector** (This month / This quarter / This year / Custom)
+- **Financial KPI Row**:
+  - Total Recettes (income)
+  - Total Dépenses (expenses)
+  - Solde (balance, colored positive/negative)
+  - Tendance vs mois précédent (sparkline)
+- **Income/Expense Table**:
+  - Sortable columns: Date, Type, Description, Catégorie, Montant
+  - Row hover effects
+  - Quick filters above
+- **Export Actions**:
+  - PDF button, Excel button
+  - "Générer rapport" button
+- **Budget Overview**:
+  - Category progress bars
+  - Budget vs Réalisé comparison
+
+---
+
+### 5. GESTION DES CHARGES (Charges Management)
+
+**Layout:**
+- **Page Header**: Title + "Générer charges" button (primary CTA)
+- **Filters Bar**:
+  - Statut dropdown (Tous, Payé, Non payé)
+  - Mois/Année picker
+  - Appartement search
+  - Reset filters button
+- **Summary Cards**:
+  - Total chargé, Total payé, Total impayé, Taux
+- **Data Table**:
+  - Columns: Appartement, Propriétaire, Mois, Montant, Statut, Actions
+  - Status badges (colored chips)
+  - Row click → Detail modal
+  - Pagination (10/25/50 per page)
+  - Bulk select for export
+- **Quick Stats Footer**:
+  - Progress bar (X% paid)
+
+---
+
+### 6. GESTION DES DÉPENSES (Expense Management)
+
+**Layout:**
+- **Category Cards Grid** (5 categories):
+  1. 👷 Personnel (Gardien, Nettoyage)
+  2. 🔧 Entretien (Jardinage, Réparations)
+  3. 💡 Services (Électricité, Eau, Ascenseur)
+  4. 📋 Administratif (Fournitures, Frais bancaires)
+  5. ⚠️ Exceptionnel (Travaux AG)
+  
+  Each card shows: Icon, Name, Budget used %, Quick add button
+
+- **"Ajouter dépense" Modal**:
+  - Amount input (DH currency)
+  - Category selector (visual cards)
+  - Date picker
+  - Description textarea
+  - Justificatif upload (drag & drop zone)
+  - Appartment association (optional)
+  - Submit / Cancel buttons
+
+- **Expense List Table**:
+  - Grouped by month
+  - Columns: Date, Catégorie, Description, Montant, Justificatif, Actions
+  - PDF/Image preview on click
+
+- **Budget vs Réalisé Section**:
+  - Horizontal bar charts per category
+  - Budget amount, Dépensé amount, remaining
+
+---
+
+### 7. TABLEAU D'ANNONCES (Announcements Board)
+
+**Layout:**
+- **Header**: "Annonces" title + "Publier" button (admin only)
+- **Category Filter Pills**:
+  - Toutes | Information (blue) | Urgent (red) | Social (purple) | Financier (green)
+  - Active pill has filled background
+- **Announcement Cards** (Feed/Timeline style):
+  - Author avatar + name + role badge
+  - Timestamp (relative: "il y a 2 heures")
+  - Category pill
+  - Title (bold) + Content (preview, expandable)
+  - "Lire plus" or "Réduire" toggle
+  - Admin: Edit / Archive buttons
+- **Empty State**: Illustration + "Aucune annonce pour le moment"
+
+---
+
+### 8. MODULE RÉCLAMATIONS (Complaints Module)
+
+**Layout Options (choose one or both):**
+
+**Option A - Kanban View:**
+- Columns: Ouvert | En cours | Résolu | Fermé
+- Cards draggable between columns
+- Each card: Title, Owner name, Apartment, Days open, Priority flag
+- Column counts in headers
+- Quick filters: My complaints / All (admin)
+
+**Option B - List View (for mobile):**
+- Card per complaint
+- Status badge (colored)
+- Last update timestamp
+- Tap to expand details
+
+**Complaint Detail Modal:**
+- Full complaint text
+- Photo attachments (gallery)
+- Status timeline (history)
+- Comment thread
+- "Changer statut" dropdown (admin)
+- "Répondre" textarea
+
+---
+
+### 9. PAGE PROFIL / PARAMÈTRES (Settings)
+
+**Layout:**
+- **Tab Navigation**: Profil | Sécurité | Préférences
+- **Profil Tab**:
+  - Avatar upload with preview
+  - Name, Email, Phone inputs
+  - Role badge (read-only)
+  - Save button
+- **Sécurité Tab**:
+  - Change password form
+  - Sessions actives (device list)
+- **Préférences Tab**:
+  - Language selector
+  - Notification preferences
+  - Theme toggle (Light/Dark)
+
+---
+
+## COMPOSANTS UI
+
+### Navigation Sidebar
+```
+States: Expanded (240px) | Collapsed (72px) | Mobile (full overlay)
+Items:  Icon + Label, active indicator (left border accent)
+Hover:  Background subtle gray, smooth transition
+Mobile: Bottom navigation bar (5 icons max)
+```
+
+### Stat Cards (KPI)
+```
+Layout: Icon (left) | Title + Value (center) | Trend (right)
+Variants: Default | With progress ring | With sparkline
+Hover:   Subtle lift (translateY -2px, shadow increase)
+```
+
+### Data Tables
+```
+Features: Sortable headers | Row hover highlight | Checkbox selection
+Pagination: "Afficher 10 | 25 | 50" + Page numbers + Prev/Next
+Empty:   Illustration + "Aucune donnée" message
+Loading: Skeleton rows animation
+```
+
+### Status Badges / Chips
+```
+Payé:       Green bg (#DCFCE7), Green text (#166534), Checkmark icon
+Non payé:   Red bg (#FEE2E2), Red text (#991B1B), X icon
+En cours:   Amber bg (#FEF3C7), Amber text (#92400E), Clock icon
+Résolu:     Blue bg (#DBEAFE), Blue text (#1E40AF), Check icon
+Urgent:     Red pill, pulse animation
+```
+
+### Buttons
+```
+Primary:    Teal bg (#00D4AA), White text, hover darker
+Secondary:  White bg, Navy border, Navy text, hover gray bg
+Danger:     Red bg, White text
+Ghost:      Transparent, Text only, hover subtle bg
+Sizes:      Small (32px), Medium (40px), Large (48px)
+Icon Btns:  Square, 40px, rounded
+Loading:   Spinner replaces text, disabled state
+```
+
+### Form Inputs
+```
+Style:      Rounded (8px), subtle border, large padding (12px 16px)
+States:     Default | Focus (teal ring) | Error (red border) | Disabled
+Labels:     Above input, medium weight
+Helper:     Below input, small gray text
+Error:      Red text below, red icon
+```
+
+### Modals / Dialogs
+```
+Overlay:    Dark (rgba(0,0,0,0.5)), blur backdrop
+Card:       White, rounded (16px), shadow XL, max-width 500px
+Header:     Title + Close X button, bottom border
+Body:       Scrollable if content long
+Footer:     Action buttons right-aligned
+Animation:  Scale up + fade in
+```
+
+### Toast Notifications
+```
+Position:  Top-right, stacked
+Types:     Success (green) | Error (red) | Warning (amber) | Info (blue)
+Content:   Icon + Message + Optional action link
+Duration:  Auto-dismiss 5s, hover pauses
+Dismiss:   X button
+Animation: Slide in from right
+```
+
+### Empty States
+```
+Layout:    Centered, illustration above text
+Content:   Icon/Illustration + Heading + Description + CTA button
+Examples:
+- "Aucune apartment" → "Ajoutez votre premier apartment"
+- "Aucun paiement" → "Les paiements apparaîtront ici"
+```
+
+### Loading States
+```
+Skeleton:  Gray animated bars matching content shape
+Spinner:   Teal circular spinner (buttons, small loads)
+Progress:  Linear bar for uploads, circular for processing
+```
+
+---
+
+## MODE MOBILE
+
+### Responsive Breakpoints
+```
+Mobile:    < 640px
+Tablet:    640px - 1024px
+Desktop:   > 1024px
+Large:     > 1440px
+```
+
+### Mobile Adaptations
+
+**Navigation:**
+- Sidebar → Bottom navigation bar
+- 5 main icons: Dashboard, Charges, Dépenses, Messages, Profil
+- Active state: Icon filled + teal color + label visible
+
+**Layout:**
+- Single column layouts
+- Cards stack vertically
+- Tables → Card lists
+- Horizontal scroll for charts
+
+**Touch Targets:**
+- Minimum 44px × 44px for all interactive elements
+- Swipe gestures for actions (swipe to complete, archive)
+
+**Modals:**
+- Full-screen on mobile
+- Slide up from bottom
+- Sticky header + scrollable content + sticky footer
+
+**Typography Mobile:**
+- Slightly larger body text (16px base to prevent iOS zoom)
+- Comfortable line lengths (max 35-40 characters)
+
+---
+
+## DARK MODE
+
+### Implementation
+```
+Toggle:    Sun/Moon icon in header
+Storage:   localStorage persistence
+System:    Respect prefers-color-scheme as default
+```
+
+### Dark Mode Colors
+```
+Background Primary:   #0F172A (Deep slate)
+Background Secondary: #1E293B (Slate 800)
+Background Card:      #334155 (Slate 700)
+Text Primary:         #F8FAFC (Slate 50)
+Text Secondary:       #94A3B8 (Slate 400)
+Text Muted:           #64748B (Slate 500)
+Border:               #475569 (Slate 600)
+
+Accents remain the same (teal, amber, etc.)
+Shadows reduced or colored (teal glow)
+```
+
+---
+
+## ANIMATIONS & INTERACTIONS
+
+### Transitions
+```
+Duration:  150ms (micro) | 300ms (standard) | 500ms (emphasis)
+Easing:    ease-out for enters, ease-in for exits
+Properties: opacity, transform, background-color, border-color
+```
+
+### Hover States
+```
+Cards:     Slight lift + shadow increase
+Buttons:   Darken bg 10%, subtle scale (1.02)
+Links:     Underline fade in
+Tables:    Row background highlight
+```
+
+### Page Transitions
+```
+Method:    Fade + slight slide (content slides in from right)
+Duration:  200ms
+Stagger:   50ms between elements for lists
+```
+
+### Feedback Animations
+```
+Success:   Checkmark scale in + confetti (optional)
+Error:     Shake animation (3 oscillations)
+Loading:   Skeleton pulse or spinner
+```
+
+---
+
+## ICONOGRAPHIE
+
+### Suggested Icons per Feature
+
+```
+Dashboard:        Layout Dashboard
+Charges:         Receipt / Credit Card
+Paiements:       Banknote / Wallet
+Dépenses:        Pie Chart / Calculator
+Annonces:        Megaphone / Speaker
+Réclamations:    Message Square / Alert Circle
+Paramètres:      Settings / Gear
+Déconnexion:     Log Out / Sign Out
+Notifications:   Bell
+Search:          Search / Magnifying Glass
+Add:             Plus / Plus Circle
+Edit:            Pencil / Edit
+Delete:          Trash / Trash 2
+Export:          Download / File Arrow Down
+Filter:          Filter / Funnel
+Sort:            Arrow Up Down / Chevrons Up Down
+Calendar:        Calendar / Date Picker
+User:            User / User Circle
+Home:            Home / Building
+Money:           Dollar Sign / Coins
+Chart:           Bar Chart / Line Chart / Pie Chart
+```
+
+---
+
+## FICHIERS À GÉNÉRER
+
+### Priorité Haute (Essential)
+1. **Admin Dashboard** — Hero view, the main interface
+2. **Owner Dashboard** — Personalized owner view
+3. **Login Page** — First impression
+4. **Charges Management** — Core feature
+5. **Expense Management** — Core feature
+
+### Priorité Moyenne (Important)
+6. **Treasurer Dashboard** — Financial view
+7. **Announcements Board** — Communication
+8. **Complaints Module** — Kanban + Detail view
+9. **Mobile Views** — Admin mobile + Owner mobile
+
+### Priorité Basse (Nice to Have)
+10. **Settings/Profile Page**
+11. **Dark Mode Variants**
+12. **Empty States & 404**
+13. **Loading States**
+14. **Notification Design**
+
+---
+
+## Mood & Feel
+
+```
+Professional:     This handles money — must feel trustworthy
+Modern:           2024+ design standards, not dated
+Efficient:        Every click has purpose, no unnecessary steps
+Moroccan Touch:   Subtle warmth, Arabic geometric patterns as accents (optional)
+French Elegance:  Refined, sophisticated, not playful
+Transparent:      Financial data should feel open and clear
+```
+
+---
+
+## LIVRABLES DEMANDÉS
+
+1. Admin Dashboard (hero view) — light mode + dark mode
+2. Owner Dashboard — light mode
+3. Treasurer Dashboard — light mode
+4. Key management screens (Charges, Expenses)
+5. Communication screens (Announcements, Complaints)
+6. Login page
+7. Mobile responsive views
+8. UI Components showcase (optional)
+9. Hover states and interactions demo
+10. A modal/form example
+
+---
+
+## ============================================
+## VARIANTES SUPPLÉMENTAIRES
+## ============================================
+
+### VARIANTE A: Ultra Premium / Luxury Edition
+
+If the base design is clean/modern, create ONE variant that pushes it further:
+- Gold accents instead of teal (#D4AF37)
+- Subtle Moroccan zellige patterns as watermarks/backgrounds
+- Serif font for headings (Playfair Display style)
+- More whitespace, more elegance
+- Think: "Luxury condo management for premium properties"
+- Dark mode with deep burgundy undertones
+
+### VARIANTE B: Warm & Friendly Edition
+
+Another variant with different personality:
+- Softer colors (sage green, warm terracotta accents)
+- Rounded everything (full round buttons, blob shapes)
+- Friendly illustrations (simple, line art people)
+- More playful but still professional
+- Think: "Condo management for residential communities, feels like home"
+
+### VARIANTE C: Data-Heavy Dashboard Edition
+
+If the design feels light, create one variant that's more data-dense:
+- More information per screen
+- Smaller spacing, more compact cards
+- Advanced filtering visible
+- More charts and graphs
+- Think: "For power users who want all the data at once"
+
+---
+
+## ============================================
+## NOTES POUR STITCH AI
+## ============================================
+
+- This is a FRENCH language application
+- Currency is Moroccan Dirham (DH)
+- This is for the Moroccan market
+- Dates should be in French format (DD/MM/YYYY)
+- Consider Moroccan naming conventions for owners
+- The app should feel premium and trustworthy
+- Think Stripe Dashboard meets Notion meets a premium Moroccan fintech app
+- Avoid: Cluttered interfaces, dated design, overly corporate look, cheap stock imagery
+- Embrace: Clean whitespace, thoughtful typography, smooth animations, modern SaaS aesthetics
+
+---
+
+*Prompt créé pour SmartSyndic - Application de Gestion de Syndic*
+*Par: JOURCHI Imane | Encadré par: Mr. AZILI Elmostafa*
